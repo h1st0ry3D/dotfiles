@@ -7,13 +7,19 @@ local omarchy_monitor_scale = 1
 hl.env("GDK_SCALE", tostring(omarchy_gdk_scale))
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = omarchy_monitor_scale })
 hl.monitor({ output = "DP-1", mode = "preferred", position = "auto", scale = 1.6 })
+-- SDR desktop with wide colour (auto = wide gamut at 10 bpc), HDR only when a
+-- client actually submits HDR: render:cm_auto_hdr switches the output then.
+-- Do NOT pin cm = "hdr" here. With a permanently HDR output, SDR games look
+-- correct windowed but washed out fullscreen: fullscreen surfaces get the HDR
+-- description and take a different tonemap path than windowed ones, so no
+-- sdr* value can match both. sdr* below only matter while HDR is engaged.
 hl.monitor({
   output = "HDMI-A-1",
   mode = "preferred",
   position = "0x0",
   scale = 1.25,
   bitdepth = 10,
-  cm = "hdr",
+  cm = "auto",
   sdrbrightness = 1.3,
   sdrsaturation = 1.15,
   sdr_min_luminance = 0.005,

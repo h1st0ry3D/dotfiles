@@ -1,6 +1,6 @@
 {
   "bar": {
-    "background": "glassy",
+    "background": "opaque",
     "centerAnchor": "omarchy.clock",
     "layout": {
       "center": [
@@ -81,6 +81,9 @@
           "id": "omarchy.audio"
         },
         {
+          "id": "h1st0ry3d.osetty"
+        },
+        {
           "id": "omarchy.monitor"
         },
         {
@@ -112,6 +115,10 @@
     {
       "enabled": true,
       "id": "h1st0ry3d.ostreamy"
+    },
+    {
+      "id": "h1st0ry3d.osetty",
+      "enabled": true
     }
   ],
   "version": 1

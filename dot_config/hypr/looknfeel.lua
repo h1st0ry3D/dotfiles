@@ -56,3 +56,11 @@ hl.config({
     cm_auto_hdr = 1,
   },
 })
+
+-- GNOME Files (Nautilus) opts into Omarchy's transparency through
+-- o.transparent_window() with opacity "0.985 0.96". Appearance > Windows >
+-- Window Opacity is meant to override that with `opacity = "1 1"` on the
+-- `transparent-window` tag, but the tag rule is not reaching Nautilus here: it
+-- still reported 0.985 with window-opaque.lua loaded. Pin it opaque instead.
+-- Terminals and browsers are already opaque, so this names only Files.
+o.window({ class = "^(org\\.gnome\\.Nautilus)$" }, { opacity = "1 1" })
