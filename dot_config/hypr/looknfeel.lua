@@ -48,9 +48,11 @@ hl.config({
 --  },
 -- })
 
--- Keep HDR disabled by default; enable it manually when needed.
+-- Let fullscreen HDR content switch the output to HDR when a monitor rule is
+-- not already fixed to `cm = "hdr"`. HDMI-A-1 is pinned to HDR in monitors.lua,
+-- so this only matters for outputs left on an SDR preset.
 hl.config({
   render = {
-    cm_auto_hdr = 0,
+    cm_auto_hdr = 1,
   },
 })

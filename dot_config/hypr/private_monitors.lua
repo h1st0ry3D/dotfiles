@@ -7,7 +7,18 @@ local omarchy_monitor_scale = 1
 hl.env("GDK_SCALE", tostring(omarchy_gdk_scale))
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = omarchy_monitor_scale })
 hl.monitor({ output = "DP-1", mode = "preferred", position = "auto", scale = 1.6 })
-hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "0x0", scale = 1.25, bitdepth = 8, cm = "srgb" })
+hl.monitor({
+  output = "HDMI-A-1",
+  mode = "preferred",
+  position = "0x0",
+  scale = 1.25,
+  bitdepth = 10,
+  cm = "hdr",
+  sdrbrightness = 1.3,
+  sdrsaturation = 1.15,
+  sdr_min_luminance = 0.005,
+  sdr_max_luminance = 200,
+})
 
 -- Avalonia apps (SourceGit and other .NET GUIs) only speak X11, and
 -- xwayland.force_zero_scaling means Hyprland hands them the raw pixel grid
