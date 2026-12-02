@@ -47,3 +47,10 @@ hl.config({
     -- column_width = 0.5,
 --  },
 -- })
+
+-- Keep HDR disabled by default; enable it manually when needed.
+hl.config({
+  render = {
+    cm_auto_hdr = 0,
+  },
+})
