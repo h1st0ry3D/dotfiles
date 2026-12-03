@@ -112,3 +112,8 @@ hl.monitor({ output = "desc:Dell Inc. DELL S2725DC", mode = "2560x1440@144", pos
 -- keeps working.
 hl.monitor({ output = "STREAM", mode = "1920x1200@60", position = "6000x0", scale = 1 })
 -- <<< ostreamy <<<
+
+-- Osetty's saved settings (~/.config/hypr/osetty.lua, written by its Save
+-- button). Loaded last so a saved rule wins over the defaults above. Missing
+-- file is fine: pcall keeps the config valid until the first save.
+pcall(require, "hypr.osetty")
